@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafio #02</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b0b14;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .box {
+      max-width: 500px;
+      padding: 20px;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      border: none;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      background: #2d2dff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1a1aff;
+    }
+
+    .msg {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+
+  <h1>Desafio #02</h1>
+
+  <p>
+    Você ainda está aqui… interessante.
+  </p>
+
+  <p>
+    Esse desafio não é sobre força.<br>
+    é sobre atenção.
+  </p>
+
+  <hr>
+
+  <p><b>Pergunta 1:</b><br>
+  O que quanto mais você tira, maior fica?</p>
+
+  <input type="text" id="q1" placeholder="Resposta 1">
+
+  <p><b>Pergunta 2:</b><br>
+  O que tem cidades, mas não tem casas?</p>
+
+  <input type="text" id="q2" placeholder="Resposta 2">
+
+  <br>
+
+  <button onclick="verificar()">Enviar respostas</button>
+
+  <p class="msg" id="msg"></p>
+
+</div>
+
+<script>
+function verificar() {
+  let r1 = document.getElementById("q1").value.toLowerCase().trim();
+  let r2 = document.getElementById("q2").value.toLowerCase().trim();
+  let msg = document.getElementById("msg");
+
+  if (r1 === "" || r2 === "") {
+    msg.innerText = "Responde tudo primeiro.";
+    return;
+  }
+
+  if (r1.includes("buraco") && r2.includes("mapa")) {
+    msg.innerText = "Correto... você passou.";
+    setTimeout(() => {
+      alert("Última etapa liberada. Me chama pra próxima fase.");
+    }, 800);
+  } else {
+    msg.innerText = "Errado... tenta de novo.";
+  }
+}
+</script>
+
+</body>
+</html>
